@@ -31,7 +31,13 @@ Android TV 34 模拟器运行 0.1.4，先让 v2 目录丢失 url 字段，确认
 
 复核时使用 release/HonggTV-0.1.4-debug.apk。设备测试完成后另行运行 test-all.ps1 重建的 build 目录 APK 摘要不同。比对 375 个包内文件，仅 classes2.dex 存在差异。除 DEX 头校验信息外，差异集中在 History 的校验值字符串，设备验收摘要以归档文件为准。
 
-## 目标 GitHub 仓库验收
+## 0.1.5 真实 GitHub 启动更新
+
+2026-12-14 在 Android TV API 34 模拟器安装一次本机 Debug 包。发布前云端清单返回 404，应用正常显示内置 v1 的公开测试片。随后由 [配置工作流](https://github.com/KIYIPW/HGTV-for-android-TV/actions/runs/49278607316) 验签并发布 [v2 快照](https://github.com/KIYIPW/HGTV-for-android-TV/tree/8b73aef14dd71f9df7ab3f47aa094731e365fee4/remote-config)。分支只有七个 JSON 文件，通过 raw.githubusercontent.com 逐一匿名下载均返回 HTTP 200，七个 SHA-256 与本地签名版本匹配。
+
+强制停止后重新打开同一应用，只用菜单键查看设置，未点击检查更新。诊断页显示“GitHub 已应用 v2 · 配置 v2”。版本码 5，安装更新时间保持不变。更新期间没有重新构建、下载或安装 APK。配置将预取窗口从 25 秒调至 20 秒，并修改样片公告。此项实测覆盖启动检查。字段故障修复由上文回环测试验证，APK Releases 另行验收。
+
+## 真实内容目录联调步骤
 
 1. 准备可控且获授权的 HTTPS 测试目录，按 [接口契约](content-sources.md) 使用 url 字段。以指向该目录、绑定测试仓库和验签公钥的配置构建并安装一次 APK。记录包名、版本、lastUpdateTime、签名和 SHA-256。
 2. 在测试目录把 url 改成 media。重新选择剧集以绕过已解析结果，记录失败阶段、时间和配置版本。

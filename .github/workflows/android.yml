@@ -21,6 +21,8 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - name: Install platform 35
         shell: pwsh
         run: ./scripts/setup-dev.ps1
