@@ -1,0 +1,16 @@
+{
+    "schema": 1,
+    "version": 2,
+    "minClient": 1,
+    "maxClient": 99,
+    "activeFrom": 0,
+    "hashes": {
+        "sources.json": "0ff44be107b21dfe60d78470733b9b16226c989ea9e24979169dea61503a8da7",
+        "resolver-profile.json": "ac5a478a9429b444e8fdd2c6b593c15491f6f6745d40671ab393c72bdd6387ff",
+        "playback.json": "280a8ae7f9195e2adc1151a113276f7dc741af8ae9aaaafcff1150f285dc1b86",
+        "network.json": "0937a80425ba777c49c1e5fd6e4bfa95b4a8510176d573f406de52577790b9c5",
+        "compatibility.json": "8cf8c6016461d41e05f5f2c16af611b3d964a5831173e0278a265d7603191b67",
+        "update.json": "4054153c26be3a7e7f156ee010035bc26a07bffd3317a2fca179ff12d9175088"
+    },
+    "signature": "gMC9o3Ie05+DGqkpzhmFfFYXNlg244PfkP/AoGbFtHyXeb6IFKQdQ13Wb7I9h1paFAvbVT2IBYDh4XigvZenxh4aIQKUkQKU7KYsDJ5B/qbkHfJFw27F8nLbjlhHjLZWPKRrXazW9Z7908haNvEWPYl8ebbhZVJ6iKWJa2SHJHJinb/k86j9ku4YDljKL6Tgev/UWC5qeVIkv4DlH8sRBXAdH8zlX+S4h3rcE9k+myksngWgWWCV423fTvjTIS9T2pLAiuN06Jb+M8YrZW6IkGDdu7yOKAee/k7vuE/GtqQ4T4tK2VApDTWct+zXRUnX4JGgw9GwhPSHgF9tvbK9InPEzXx95vqY3TEO7VjK94MivcS04hFYSO9mpsI3Veqk60tcJ4q/9AfgkYvsvYJ0XwQiHiLi/gI3OY9+tp1RrwgmGlDqZ1QKsejZ6i8tYLbdTQWo3iKghbbP22uvZnsA8lr3nvm39kXxwxLQoqAxCl2DR7Y8yPrQGg2GId1x8AEN"
+}
