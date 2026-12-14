@@ -1,0 +1,7 @@
+{
+  "timeoutMs": 10000,
+  "retries": 4,
+  "baseDelayMs": 1000,
+  "budgetMs": 30000,
+  "checkMinutes": 60
+}

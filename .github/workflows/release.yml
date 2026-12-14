@@ -1,0 +1,55 @@
+name: Signed TV release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    env:
+      TV_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+      - shell: pwsh
+        run: ./scripts/setup-dev.ps1
+      - shell: pwsh
+        run: ./scripts/test-all.ps1
+      - name: Sign and verify
+        shell: pwsh
+        env:
+          STORE_B64: ${{ secrets.TV_KEYSTORE_BASE64 }}
+          TV_KEY_ALIAS: ${{ secrets.TV_KEY_ALIAS }}
+          TV_STORE_PASSWORD: ${{ secrets.TV_STORE_PASSWORD }}
+          TV_KEY_PASSWORD: ${{ secrets.TV_KEY_PASSWORD }}
+        run: |
+          $env:TV_KEYSTORE = Join-Path $env:RUNNER_TEMP 'honggtv.jks'
+          try {
+            [IO.File]::WriteAllBytes($env:TV_KEYSTORE,[Convert]::FromBase64String($env:STORE_B64))
+            ./scripts/build-release.ps1
+          } finally {
+            Remove-Item -LiteralPath $env:TV_KEYSTORE -ErrorAction SilentlyContinue
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HonggTV-signed
+          path: release/HonggTV.apk
+      - name: Create draft for review
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = (Get-Content android-tv/version.txt -Raw).Trim()
+          gh release create "v$version" release/HonggTV.apk --draft --target $env:GITHUB_SHA --title "映集 TV v$version" --notes-file CHANGELOG.md
+          if ($LASTEXITCODE) { throw 'Release draft failed' }

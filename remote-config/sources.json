@@ -1,0 +1,16 @@
+{
+  "sources": [
+    {
+      "id": "samples",
+      "name": "Google 公开测试片",
+      "adapter": "samples",
+      "enabled": true,
+      "priority": 10,
+      "address": "https://storage.googleapis.com/",
+      "allowCache": true,
+      "apiVersion": 1
+    }
+  ],
+  "announcement": "在线配置 v2 · 公开测试片",
+  "search": true
+}

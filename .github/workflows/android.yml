@@ -1,0 +1,38 @@
+name: Android TV
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    env:
+      TV_REPOSITORY: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v3
+      - name: Install platform 35
+        shell: pwsh
+        run: ./scripts/setup-dev.ps1
+      - name: Verify configuration, compatibility, tests, lint and both builds
+        shell: pwsh
+        run: ./scripts/test-all.ps1
+      - name: Archive APKs and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HonggTV-build
+          path: |
+            android-tv/app/build/outputs/apk/**/*.apk
+            android-tv/*/build/reports/
+          retention-days: 14

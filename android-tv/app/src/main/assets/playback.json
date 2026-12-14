@@ -1,0 +1,15 @@
+{
+  "formatOrder": [
+    "hls",
+    "dash",
+    "mp4"
+  ],
+  "engine": "media3",
+  "mode": "balanced",
+  "minBufferMs": 15000,
+  "maxBufferMs": 45000,
+  "preloadSeconds": 25,
+  "autoNext": true,
+  "autoReconnect": true,
+  "cacheMb": 128
+}

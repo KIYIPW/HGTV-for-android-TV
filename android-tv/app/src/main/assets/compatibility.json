@@ -1,0 +1,6 @@
+{
+  "preferAvc": true,
+  "maxHeight": 2160,
+  "lowMemoryHeight": 720,
+  "decoderFallback": true
+}

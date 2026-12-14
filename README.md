@@ -1,4 +1,4 @@
-# 映集 TV · HonggTV
+# 映集 TV · HGTV-for-android-TV
 
 个人与朋友使用的 Android TV 客户端。电视直接访问获授权的目录和媒体服务器。GitHub 负责静态配置和安装包分发，Windows 电脑只在开发、签名或发布时使用。
 
@@ -26,10 +26,9 @@ setup-dev 只安装缺少的组件并逐项核对文件。Google 提示许可时
 
 ## 构建与安装
 
-首次计划验证 GitHub 更新时，在构建前将 TV_REPOSITORY 设为本人公开仓库的 owner/repo。留空时使用内置规则并在设置中提示未绑定。账号信息和令牌均无需写入 APK。
+默认绑定 [KIYIPW/HGTV-for-android-TV](https://github.com/KIYIPW/HGTV-for-android-TV)。电视匿名读取 config-live 分支中的 [签名清单](https://raw.githubusercontent.com/KIYIPW/HGTV-for-android-TV/config-live/remote-config/manifest.json)，独立检查 GitHub Releases。派生项目可设置 TV_REPOSITORY 为自己的 owner/repo，并替换验签公钥及初始签名配置。客户端不需要 GitHub 凭据。
 
 ```powershell
-$env:TV_REPOSITORY = 'OWNER/REPO'
 .\scripts\test-all.ps1
 .\scripts\build-debug.ps1
 .\scripts\install-apk.ps1
@@ -44,4 +43,3 @@ Debug 输出为 android-tv/app/build/outputs/apk/debug/app-debug.apk。脚本使
 - [播放稳定性实测](docs/playback-tests.md)
 - [远程修复验收](docs/config-tests.md)
 - [变更记录](CHANGELOG.md)
-# HGTV-for-android-TV

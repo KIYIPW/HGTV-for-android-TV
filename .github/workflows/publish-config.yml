@@ -1,0 +1,62 @@
+name: Publish configuration
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency: config-live
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main' && github.sha == inputs.revision
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - shell: pwsh
+        run: ./scripts/validate-config.ps1
+  promote:
+    needs: verify
+    environment: production
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish only verified data files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $latest = git ls-remote --heads origin refs/heads/main
+          if ($LASTEXITCODE -or !$latest -or ($latest -split '\s+')[0] -ne $env:GITHUB_SHA) { throw 'main changed after validation' }
+          $version = (Get-Content remote-config/manifest.json -Raw | ConvertFrom-Json).version
+          $target = 'refs/remotes/origin/config-live'
+          $parent = git for-each-ref --format='%(objectname)' $target
+          if ($parent) {
+            $old = git show "origin/config-live:remote-config/manifest.json" | ConvertFrom-Json
+            if ($LASTEXITCODE -or $version -le $old.version) { throw 'Version must increase' }
+          }
+          $env:GIT_INDEX_FILE = Join-Path $env:RUNNER_TEMP 'config.index'
+          git read-tree --empty
+          if ($LASTEXITCODE) { throw 'Index failed' }
+          foreach ($file in 'manifest','sources','resolver-profile','playback','network','compatibility','update') {
+            git add -- "remote-config/$file.json"
+            if ($LASTEXITCODE) { throw 'Missing file' }
+          }
+          $tree = git write-tree
+          if ($LASTEXITCODE) { throw 'Tree failed' }
+          $options = @()
+          if ($parent) { $options = @('-p',$parent) }
+          $commit = git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit-tree $tree @options -m "Config v$version"
+          if ($LASTEXITCODE) { throw 'Commit failed' }
+          git push origin "${commit}:refs/heads/config-live"
+          if ($LASTEXITCODE) { throw 'Push failed' }

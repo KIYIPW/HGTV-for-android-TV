@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+remote-config/*.json -text
+android-tv/app/src/main/assets/*.json -text
